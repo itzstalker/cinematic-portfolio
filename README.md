@@ -9,8 +9,13 @@
 
 # 🎬 Cinematic Portfolio
 
+<img src="assets/20261211_112423.jpg" alt="Cinematic Portfolio preview" width="100%">
+
+<br>
+
 **A scroll-driven, film-style developer portfolio.**
-Edit one config file, drop in your images, deploy to Vercel in one click.
+Pixel-dust intro, 3D starfield, film grain, pinned scenes and a horizontal film reel, all driven by one config file.
+Edit your name, photo, description and projects, drop your images into `assets/`, and deploy to Vercel in one click.
 
 <br>
 
