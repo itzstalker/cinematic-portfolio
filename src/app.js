@@ -1,26 +1,15 @@
-//---------- © itzstalker@subdict
-//---------- ᴘʀᴏJᴇᴄᴛ - Cinematic Portfolio
-//---------- Made by t.me/subdict
-//-------------------------------------------------------
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// feature flags come from portfolio.config.js -> <body data-*>
-const FL=document.body.dataset,on=k=>FL[k]!=='0';
-const root=document.documentElement,css=k=>getComputedStyle(root).getPropertyValue(k).trim();
-const HI=css('--hi'),HI_RGB=css('--hi-rgb').split(/\s+/).join(',');
-
-// content protection (optional): no zoom gestures, copy, context menu
-if(on('protect')){const stop=e=>e.preventDefault();
+const stop=e=>e.preventDefault();
 ['gesturestart','gesturechange','contextmenu','copy','cut','dragstart','dblclick'].forEach(n=>document.addEventListener(n,stop));
 addEventListener('wheel',e=>e.ctrlKey&&e.preventDefault(),{passive:false});
-document.addEventListener('touchmove',e=>e.touches.length>1&&e.preventDefault(),{passive:false})}
+document.addEventListener('touchmove',e=>e.touches.length>1&&e.preventDefault(),{passive:false});
 
-const NAME=$('h1').textContent.trim().toUpperCase();
-$('[data-split]').innerHTML=[...NAME].map(c=>'<span>'+c+'</span>').join('');
-if($('#words'))$('#words').innerHTML=$('#words').textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
+$('[data-split]').innerHTML=[...'STALKER'].map(c=>'<span>'+c+'</span>').join('');
+$('#words').innerHTML=$('#words').textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
 const words=$$('#words span');
 
-// intro: dust gathers into a pixel version of the name, then every pixel flies into the real title
+// intro: dust gathers into a pixel STALKER, then every pixel flies into the real title
 let done=false,opened=false,t0,H0=0;
 const R=Math.random;let mx=0,my=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
@@ -36,17 +25,17 @@ let P=[],cell=6,NB=0;
 const build=()=>{
   // 1) the low-res pixel word that the dust forms
   const rows=22,fam="Anton,Impact,sans-serif",m=document.createElement('canvas').getContext('2d');m.font=`${rows}px ${fam}`;
-  const cols=Math.ceil(m.measureText(NAME).width)+4;
-  const A=sample(cols,rows+6,1,k=>{k.font=`${rows}px ${fam}`;k.fillStyle='#fff';k.textBaseline='middle';k.fillText(NAME,2,(rows+6)/2)});
+  const cols=Math.ceil(m.measureText('STALKER').width)+4;
+  const A=sample(cols,rows+6,1,k=>{k.font=`${rows}px ${fam}`;k.fillStyle='#fff';k.textBaseline='middle';k.fillText('STALKER',2,(rows+6)/2)});
   const x0=Math.min(...A.map(a=>a[0])),x1=Math.max(...A.map(a=>a[0])),y0=Math.min(...A.map(a=>a[1])),y1=Math.max(...A.map(a=>a[1]));
   const bw=x1-x0+1,bh=y1-y0+1;cell=Math.max(3,Math.min(W*.84/bw,H*.5/bh,14));
   const ox=W/2-bw*cell/2,oy=H/2-bh*cell/2-H*.02;
   A.forEach(a=>{a[0]=ox+(a[0]-x0)*cell;a[1]=oy+(a[1]-y0)*cell});A.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);
   // 2) the real h1 title, measured where it actually sits
   const h1=$('h1'),r=h1.getBoundingClientRect(),cs=getComputedStyle(h1),font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  const tm=document.createElement('canvas').getContext('2d');tm.font=font;const fm=tm.measureText(NAME);
+  const tm=document.createElement('canvas').getContext('2d');tm.font=font;const fm=tm.measureText('STALKER');
   const base=r.top+(r.height-(fm.fontBoundingBoxAscent+fm.fontBoundingBoxDescent))/2+fm.fontBoundingBoxAscent;
-  let B,st=2;for(st=2;st<=6;st++){B=sample(Math.ceil(W),Math.ceil(H),st,k=>{k.font=font;k.fillStyle='#fff';k.textBaseline='alphabetic';k.fillText(NAME,r.left,base)});if(B.length<=3400)break}
+  let B,st=2;for(st=2;st<=6;st++){B=sample(Math.ceil(W),Math.ceil(H),st,k=>{k.font=font;k.fillStyle='#fff';k.textBaseline='alphabetic';k.fillText('STALKER',r.left,base)});if(B.length<=3400)break}
   B.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);NB=st;
   P=B.map((b,i)=>{const a=A[Math.min(A.length-1,Math.floor(i*A.length/B.length))];const ang=R()*6.283,dist=Math.max(W,H)*(.25+R()*.6);
     return{ax:a[0],ay:a[1],bx:b[0],by:b[1],sx:W/2+Math.cos(ang)*dist,sy:H/2+Math.sin(ang)*dist,vx:(R()-.5)*14,vy:(R()-.5)*14,d:R()*.55,d2:b[0]/W*.25,red:(a[0]*7+a[1]*13|0)%9===0,sw:R()*6.283,ar:(i%5-2)*14}})};
@@ -58,7 +47,7 @@ const frame=t=>{if(done)return;t0??=t;const s=(t-t0)/1000;x.clearRect(0,0,W,H);
       X=sx+(p.ax-sx)*g+sw;Y=sy+(p.ay-sy)*g+sw*.6;S=1.4+(cell-1.4)*g;al=.35+.65*g;
       if(gl&&((p.ay/cell|0)%5===band)){X+=cell*(R()<.5?-3:3)}
     }else{const m=eio(cl((s-2.6-p.d2)/.85));X=p.ax+(p.bx-p.ax)*m;Y=p.ay+(p.by-p.ay)*m-Math.sin(m*3.1416)*p.ar;S=cell+(NB*1.25-cell)*m}
-    x.globalAlpha=al;x.fillStyle=p.red&&s<2.6?HI:'#fff';x.fillRect(X-S/2+(s<2.6?0:.5*S*0),Y-S/2,S,S)}
+    x.globalAlpha=al;x.fillStyle=p.red&&s<2.6?'#ff2233':'#fff';x.fillRect(X-S/2+(s<2.6?0:.5*S*0),Y-S/2,S,S)}
   x.globalAlpha=1;
   if(s>=3.7)return open();requestAnimationFrame(frame)};
 const init=()=>{try{build();t0=undefined;requestAnimationFrame(frame)}catch(e){open()}};
@@ -66,7 +55,7 @@ $('#intro').onclick=open;$('#intro').onkeydown=open;setTimeout(()=>done||open(),
 // fixed 3D star field behind the page; scroll speed pushes you through it
 const sp={on:false},spc=$('#space'),sx=spc.getContext('2d');let SW,SH,SD=1,lastY=scrollY,vel=0,pmx=0,pmy=0;
 const sfit=()=>{SD=Math.min(2,devicePixelRatio||1);SW=innerWidth;SH=innerHeight;spc.width=SW*SD;spc.height=SH*SD;sx.setTransform(SD,0,0,SD,0,0)};sfit();addEventListener('resize',sfit);
-const SZ=1000,dust=[...Array(calm||!on('stars')?0:(innerWidth<700?90:170))].map(()=>({x:(R()-.5)*2000,y:(R()-.5)*2000,z:R()*SZ,h:R()<.12}));
+const SZ=1000,dust=[...Array(calm?0:(innerWidth<700?90:170))].map(()=>({x:(R()-.5)*2000,y:(R()-.5)*2000,z:R()*SZ,h:R()<.12}));
 const spin=()=>{vel+=((scrollY-lastY)-vel)*.15;lastY=scrollY;pmx+=(mx-pmx)*.05;pmy+=(my-pmy)*.05;
   sx.clearRect(0,0,SW,SH);
   if(sp.on){const f=Math.min(SW,SH)*.9;
@@ -74,7 +63,7 @@ const spin=()=>{vel+=((scrollY-lastY)-vel)*.15;lastY=scrollY;pmx+=(mx-pmx)*.05;p
       if(d.z<10){d.z+=SZ;d.x=(R()-.5)*2000;d.y=(R()-.5)*2000;continue}if(d.z>SZ)d.z-=SZ;
       const k=f/d.z,X=SW/2+(d.x-pmx*160)*k,Y=SH/2+(d.y-pmy*160)*k;if(X<-20||X>SW+20||Y<-20||Y>SH+20)continue;
       const k0=f/Math.max(10,oz),X0=SW/2+(d.x-pmx*160)*k0,Y0=SH/2+(d.y-pmy*160)*k0,a=Math.min(.8,k*3);
-      sx.strokeStyle=d.h?`rgba(${HI_RGB},${a})`:`rgba(255,255,255,${a*.7})`;sx.lineWidth=Math.min(2.2,.4+k*1.4);
+      sx.strokeStyle=d.h?`rgba(255,50,70,${a})`:`rgba(255,255,255,${a*.7})`;sx.lineWidth=Math.min(2.2,.4+k*1.4);
       sx.beginPath();sx.moveTo(X0,Y0);sx.lineTo(X,Y);sx.stroke()}}
   requestAnimationFrame(spin)};
 if(!calm)requestAnimationFrame(spin);
@@ -88,13 +77,12 @@ if(!calm){addEventListener('DOMContentLoaded',()=>0);
   $$('#reel .frame,.pile article').forEach(tilt)}
 
 history.scrollRestoration='manual';scrollTo(0,0);
-(calm||!on('intro'))?open():Promise.race([document.fonts.load('400 100px Anton'),new Promise(r=>setTimeout(r,1000))]).then(init,init);
+calm?open():Promise.race([document.fonts.load('400 100px Anton'),new Promise(r=>setTimeout(r,1000))]).then(init,init);
 
 // water ripple on every button
 $$('.cut').forEach(el=>el.addEventListener('pointerdown',e=>{const r=el.getBoundingClientRect(),d=document.createElement('i');
   d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';el.append(d);setTimeout(()=>d.remove(),700)}));
-const v=$('video');if(v)new IntersectionObserver(a=>a[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v);
-const ph=$('.phone');if(ph&&ph.dataset.aspect)ph.style.aspectRatio=ph.dataset.aspect;
+const v=$('video');new IntersectionObserver(a=>a[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v);
 
 // scroll drives the scenes
 const clamp=v=>Math.min(1,Math.max(0,v)),hero=$('#hero'),story=$('#story'),work=$('#work'),reel=$('#reel');
@@ -105,11 +93,11 @@ const update=()=>{
   const pg=clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));document.documentElement.style.setProperty('--lx',(15+pg*70+Math.sin(pg*12)*14).toFixed(1));
   if(calm)return;
   $$('.scene').forEach(s=>s.firstElementChild.style.setProperty('--p',through(s)));
-  const n=story?Math.floor(through(story)*1.15*words.length):0;
+  const n=Math.floor(through(story)*1.15*words.length);
   words.forEach((w,i)=>{w.classList.toggle('on',i<n);w.classList.toggle('now',i===n-1&&n<words.length)});
-  if(reel)reel.style.setProperty('--x',-through(work)*far+'px');
+  reel.style.setProperty('--x',-through(work)*far+'px');
 };
-const size=()=>{if(!calm&&reel){far=Math.max(0,reel.scrollWidth+44-innerWidth);work.style.height=far*1.3+innerHeight+'px'}update()};
+const size=()=>{if(!calm){far=Math.max(0,reel.scrollWidth+44-innerWidth);work.style.height=far*1.3+innerHeight+'px'}update()};
 addEventListener('scroll',update,{passive:true});addEventListener('resize',size);size();document.fonts.ready.then(size);
 
 $$('.rise').forEach(el=>{el.style.transition=calm?'none':'';
@@ -134,18 +122,17 @@ addEventListener('scroll',more,{passive:true});addEventListener('resize',more);m
 // film grain
 const c=$('#grain'),g=c.getContext('2d'),img=g.createImageData(c.width,c.height);let last=0;
 const grain=t=>{if(t-last>90){last=t;for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}g.putImageData(img,0,0)}requestAnimationFrame(grain)};
-if(!calm&&on('grain'))requestAnimationFrame(grain);
+if(!calm)requestAnimationFrame(grain);
 
-// header tag: types each name from config.typing, glitches, hard cut, next name
+// header: stalker!!! -> hard cut -> types itzstalker!!
 const tt=$('#tt'),tag=$('#tag'),nap=ms=>new Promise(r=>setTimeout(r,ms)),junk='▚▞▛▟▙▜';
 const typeTo=async(txt,ms)=>{for(const ch of txt){tt.textContent+=ch;await nap(ms)}};
 const cut=async()=>{for(let i=0;i<3;i++){tt.textContent=[...Array(7)].map(()=>junk[R()*junk.length|0]).join('');await nap(55)}tt.textContent='';await nap(90)};
-const names=JSON.parse(tag.dataset.names||'[]').filter(Boolean);
-(async()=>{if(!names.length)return;if(calm){tt.textContent=names[0];return}
-  while(true){for(let n=0;n<names.length;n++){
-    tt.textContent='';await typeTo(names[n],n?85:75);
-    if(!n){for(let i=0;i<3;i++){tt.textContent+='!';await nap(150)}
-      tag.classList.add('glitch');await nap(1200);tag.classList.remove('glitch')}
-    else{for(let i=0;i<2;i++){tt.textContent+='!';await nap(170)}await nap(1700)}
-    await cut()}}})();
+(async()=>{if(calm){tt.textContent='stalker';return}
+  while(true){tt.textContent='';await typeTo('stalker',75);
+    for(let i=0;i<3;i++){tt.textContent+='!';await nap(150)}
+    tag.classList.add('glitch');await nap(1200);tag.classList.remove('glitch');
+    await cut();await typeTo('itzstalker',85);
+    for(let i=0;i<2;i++){tt.textContent+='!';await nap(170)}
+    await nap(1700);await cut()}})();
 })();
