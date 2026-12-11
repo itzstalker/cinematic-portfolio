@@ -168,7 +168,7 @@ Issues and pull requests are welcome. Keep it dependency-free, and run `npm run 
 
 ## 📄 License
 
-[MIT](LICENSE) © itzstalker. Replace the sample content and images with your own before publishing your portfolio.
+[MIT](LICENSE) © itzstalker@subdict
 
 <div align="center">
 
