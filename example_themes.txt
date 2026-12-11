@@ -1,0 +1,32 @@
+PORTFOLIO THEME EXAMPLES
+
+HOW TO CHANGE YOUR THEME
+
+To change themes, copy one theme code from below and edit it in
+portfolio.config.js at:
+
+// ── Colors ───
+
+Replace the existing theme: { … } block with the theme you choose. Use
+only ONE theme block at a time. Keep your Effects settings unchanged.
+
+[TAG: ORIGINAL RED] theme: { accent: “#e0101f”, highlight: “#ff2233”,
+buttonTop: “#ff3344”, buttonBottom: “#b5000f”, },
+
+[TAG: CRIMSON NOIR] theme: { accent: “#8B0000”, highlight: “#FF3030”,
+buttonTop: “#E32636”, buttonBottom: “#4A0000”, },
+
+[TAG: MIDNIGHT BLUE] theme: { accent: “#2563EB”, highlight: “#60A5FA”,
+buttonTop: “#3B82F6”, buttonBottom: “#172554”, },
+
+[TAG: MOSS GREEN] theme: { accent: “#526B45”, highlight: “#A3C586”,
+buttonTop: “#78965D”, buttonBottom: “#263B2A”, },
+
+[TAG: ROYAL VIOLET] theme: { accent: “#7138B8”, highlight: “#B78AFF”,
+buttonTop: “#9257D6”, buttonBottom: “#35145E”, },
+
+[TAG: AMBER GOLD] theme: { accent: “#B7791F”, highlight: “#F6C453”,
+buttonTop: “#E6A93B”, buttonBottom: “#69420C”, },
+
+[TAG: ROSE SMOKE] theme: { accent: “#A64D68”, highlight: “#E99AAF”,
+buttonTop: “#D87591”, buttonBottom: “#572638”, },
