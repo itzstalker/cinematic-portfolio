@@ -26,18 +26,14 @@ module.exports = {
 
   // ── Colors ──────────────────────────────────────────────
 
+theme: {
+  accent: "#526B45",        // shutter, progress line, big accents
+  highlight: "#A3C586",     // pixel green, glitch, active words
+  buttonTop: "#78965D",     // button gradient
+  buttonBottom: "#263B2A",
+},
 
-
-  theme: {
-    accent: "#7138B8",        // shutter, progress line, big accents
-    highlight: "#B78AFF",     // pixel violet, glitch, active words
-    buttonTop: "#9257D6",     // button gradient
-    buttonBottom: "#35145E",
-  },
-
-  // ── Effects (true / false) ──────────────────────────────
-
-  // ── Effects (true / false) ──────────────────────────────
+// ── Effects (true / false) ──────────────────────────────
   features: {
     intro: true,                          // pixel-dust intro animation
     starfield: true,                      // 3D stars behind the page
