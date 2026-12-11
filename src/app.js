@@ -142,7 +142,7 @@ if(!calm)[$('#showcase'),$('#work')].filter(Boolean).forEach(s=>{s.classList.add
 
 // film grain
 const c=$('#grain'),g=c.getContext('2d'),img=g.createImageData(c.width,c.height);let last=0;
-const grain=t=>{if(t-last>90){last=t;for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}g.putImageData(img,0,0)}requestAnimationFrame(grain)};
+const grain=t=>{if(t-last>140){last=t;for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}g.putImageData(img,0,0)}requestAnimationFrame(grain)};
 if(!calm&&on('grain'))requestAnimationFrame(grain);
 
 // header tag: types each name from config.typing, glitches, hard cut, next name
