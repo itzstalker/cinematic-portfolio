@@ -51,7 +51,7 @@ h2{font-size:clamp(40px,11vw,80px);line-height:1.1}
 #shut:not(.on) i{pointer-events:none}
 #shut i:first-child{left:0}
 #shut.on i{transform:none}
-#grain{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.08;image-rendering:pixelated}
+#grain{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.03;image-rendering:pixelated}
 #line{position:fixed;z-index:8;top:0;left:0;height:2px;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scene{height:auto!important}.stage{position:static;height:auto}#reel{flex-direction:column;transform:none;width:auto}#words span{opacity:1}#grain{display:none}}
