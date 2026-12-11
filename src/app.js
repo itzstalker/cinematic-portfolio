@@ -96,6 +96,11 @@ $$('.cut').forEach(el=>el.addEventListener('pointerdown',e=>{const r=el.getBound
 const v=$('video');if(v)new IntersectionObserver(a=>a[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v);
 const ph=$('.phone');if(ph&&ph.dataset.aspect)ph.style.aspectRatio=ph.dataset.aspect;
 
+// eased follow: values chase their scroll target so the reel and the profile scene glide
+const E={};let going=false;
+const ease=(k,t,f,eps)=>{let e=E[k];if(!e){e=E[k]={c:t,t,f,eps};f(t)}e.t=t;e.f=f;e.eps=eps;if(!going){going=true;requestAnimationFrame(tick)}};
+const tick=()=>{let busy=false;for(const k in E){const e=E[k],d=e.t-e.c;if(Math.abs(d)<e.eps)e.c=e.t;else{e.c+=d*.14;busy=true}e.f(e.c)}more();busy?requestAnimationFrame(tick):going=false};
+
 // scroll drives the scenes
 const clamp=v=>Math.min(1,Math.max(0,v)),hero=$('#hero'),story=$('#story'),work=$('#work'),reel=$('#reel');
 let far=0;
@@ -104,12 +109,12 @@ const update=()=>{
   $('#line').style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight))})`;
   const pg=clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));document.documentElement.style.setProperty('--lx',(15+pg*70+Math.sin(pg*12)*14).toFixed(1));
   if(calm)return;
-  $$('.scene').forEach(s=>s.firstElementChild.style.setProperty('--p',through(s)));
+  $$('.scene').forEach(s=>{const st=s.firstElementChild,v=through(s);if(s.id==='showcase')ease('show',v,n=>st.style.setProperty('--p',n),.0004);else st.style.setProperty('--p',v)});
   const n=story?Math.floor(through(story)*1.15*words.length):0;
   words.forEach((w,i)=>{w.classList.toggle('on',i<n);w.classList.toggle('now',i===n-1&&n<words.length)});
-  if(reel)reel.style.setProperty('--x',-through(work)*far+'px');
+  if(reel)ease('reel',-through(work)*far,n=>reel.style.setProperty('--x',n+'px'),.2);
 };
-const size=()=>{if(!calm&&reel){far=Math.max(0,reel.scrollWidth+44-innerWidth);work.style.height=far*1.3+innerHeight+'px'}update()};
+const size=()=>{if(!calm&&reel){const wc=getComputedStyle(work.firstElementChild);far=Math.max(0,reel.scrollWidth+parseFloat(wc.paddingLeft)+parseFloat(wc.paddingRight)-innerWidth);work.style.height=far*1.3+innerHeight+'px'}update()};
 addEventListener('scroll',update,{passive:true});addEventListener('resize',size);size();document.fonts.ready.then(size);
 
 $$('.rise').forEach(el=>{el.style.transition=calm?'none':'';
@@ -130,6 +135,10 @@ const more=()=>{if(calm)return;const H=innerHeight;
   frames.forEach(f=>{const r=f.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.left+r.width/2-innerWidth/2)/innerWidth));f.style.setProperty('--r',d);f.style.setProperty('--a',Math.abs(d))});
   runs.forEach(p=>{const t=p.parentElement.getBoundingClientRect().top;p.style.setProperty('--m',(p.dataset.run>0?t*.5-p.scrollWidth*.4:-t*.5-p.scrollWidth*.2)+'px')})};
 addEventListener('scroll',more,{passive:true});addEventListener('resize',more);more();
+
+// rise-in: Profile and Work glide up from below when they come into view
+if(!calm)[$('#showcase'),$('#work')].filter(Boolean).forEach(s=>{s.classList.add('pre');
+  new IntersectionObserver(a=>s.classList.toggle('in',a[0].isIntersecting),{rootMargin:'0px 0px -35% 0px'}).observe(s)});
 
 // film grain
 const c=$('#grain'),g=c.getContext('2d'),img=g.createImageData(c.width,c.height);let last=0;
