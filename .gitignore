@@ -1,0 +1,9 @@
+#---------- © itzstalker@subdict
+#---------- ᴘʀᴏJᴇᴄᴛ - Cinematic Portfolio
+#---------- Made by t.me/subdict
+#-------------------------------------------------------
+dist/
+node_modules/
+.vercel/
+.DS_Store
+*.log
