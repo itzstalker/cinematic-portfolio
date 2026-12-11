@@ -25,12 +25,17 @@ module.exports = {
   },
 
   // ── Colors ──────────────────────────────────────────────
+
+
+
   theme: {
-    accent: "#e0101f",                    // shutter, progress line, big accents
-    highlight: "#ff2233",                 // pixel red, glitch, active words
-    buttonTop: "#ff3344",                 // button gradient
-    buttonBottom: "#b5000f",
+    accent: "#7138B8",        // shutter, progress line, big accents
+    highlight: "#B78AFF",     // pixel violet, glitch, active words
+    buttonTop: "#9257D6",     // button gradient
+    buttonBottom: "#35145E",
   },
+
+  // ── Effects (true / false) ──────────────────────────────
 
   // ── Effects (true / false) ──────────────────────────────
   features: {
